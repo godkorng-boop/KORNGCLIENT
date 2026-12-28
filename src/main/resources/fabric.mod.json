@@ -1,0 +1,18 @@
+{
+  "schemaVersion": 1,
+  "id": "korngclient",
+  "version": "${version}",
+  "name": "KORNG CLIENT",
+  "description": "A lightweight Lunar-inspired PvP HUD client-side mod.",
+  "authors": ["KORNG"],
+  "environment": "client",
+  "entrypoints": {
+    "client": ["com.korng.client.KorngClient"]
+  },
+  "depends": {
+    "fabricloader": ">=0.18.1",
+    "minecraft": "~1.21.11",
+    "java": ">=21",
+    "fabric-api": "*"
+  }
+}
