@@ -1,5 +1,6 @@
 package com.korng.client;
 
+import net.minecraft.world.entity.EquipmentSlot;
 import net.minecraft.client.input.MouseButtonEvent;
 import com.mojang.blaze3d.platform.InputConstants;
 import net.fabricmc.api.ClientModInitializer;
