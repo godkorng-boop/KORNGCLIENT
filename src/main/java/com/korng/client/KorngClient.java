@@ -141,16 +141,19 @@ public final class KorngClient implements ClientModInitializer {
             ty += 14;
         }
         if (showArmor) {
-            draw(graphics, "ARMOR", tx, ty, 0xFF9AA7BD);
-            int armor = 0;
-            if (MC.player != null) {
-                for (var stack : MC.player.getArmorSlots()) {
-                    if (!stack.isEmpty()) armor++;
-                }
-            }
-            drawRight(graphics, MC.player == null ? "-- / 4" : armor + " / 4", x + width - 9, ty, 0xFFFFFFFF);
-            ty += 14;
+    draw(graphics, "ARMOR", tx, ty, 0xFF9AA7BD);
+    int armor = 0;
+
+    if (MC.player != null) {
+        for (var stack : MC.player.getInventory().armor) {
+            if (!stack.isEmpty()) armor++;
         }
+    }
+
+    drawRight(graphics, MC.player == null ? "-- / 4" : armor + " / 4",
+            x + width - 9, ty, 0xFFFFFFFF);
+    ty += 14;
+} 
         if (showKeys) {
             draw(graphics, "KEYS", tx, ty, 0xFF9AA7BD);
             String keys = (MC.options.keyUp.isDown() ? "W" : "·") + " "
