@@ -146,10 +146,19 @@ public final class KorngClient implements ClientModInitializer {
     int armor = 0;
 
     if (MC.player != null) {
-        for (var stack : MC.player.getInventory().armor) {
-            if (!stack.isEmpty()) armor++;
+    EquipmentSlot[] slots = {
+        EquipmentSlot.HEAD,
+        EquipmentSlot.CHEST,
+        EquipmentSlot.LEGS,
+        EquipmentSlot.FEET
+    };
+
+    for (EquipmentSlot slot : slots) {
+        if (!MC.player.getItemBySlot(slot).isEmpty()) {
+            armor++;
         }
     }
+}
 
     drawRight(graphics, MC.player == null ? "-- / 4" : armor + " / 4",
             x + width - 9, ty, 0xFFFFFFFF);
